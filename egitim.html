@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portekiz Eğitim Sistemi | Okul Sayısı, Üniversiteler ve Zorunlu Eğitim (Bölüm 7)</title>
+
+  <!-- Favicon: Portekiz Bayrağı -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/flag-of-portugal.svg">
+
+  <!-- CSS Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ===================================================================
+       EĞİTİM SAYFASI ÖZEL STİLLERİ
+       =================================================================== */
+    .edu-hero {
+      background: linear-gradient(135deg, rgba(4, 106, 56, 0.45) 0%, rgba(255, 196, 0, 0.22) 50%, rgba(218, 41, 28, 0.42) 100%),
+                  url('assets/images/jeronimos-manuelino.jpg') center/cover no-repeat;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 4.5rem 2rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+    }
+    .edu-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 14, 10, 0.70) 0%, rgba(7, 14, 10, 0.92) 100%);
+      pointer-events: none;
+    }
+    .edu-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .week-badge {
+      display: inline-block;
+      background: rgba(255, 196, 0, 0.15);
+      border: 1px solid var(--pt-gold);
+      color: var(--pt-gold);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .edu-hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+    .edu-hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* KPI Kartları */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.7rem 1.35rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 12px 30px rgba(255, 196, 0, 0.15);
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold), var(--pt-red));
+    }
+    .kpi-icon {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .kpi-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--pt-gold);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Veri Paneli */
+    .data-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Eğitim Sistemi Kademe Kartları */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.5rem;
+    }
+    .level-card {
+      background: rgba(7, 14, 10, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+    }
+    .level-card:hover {
+      border-color: var(--pt-gold);
+      transform: translateY(-4px);
+    }
+    .level-card.compulsory {
+      border-left: 4px solid var(--pt-green-light);
+    }
+    .level-card.optional {
+      border-left: 4px solid var(--pt-gold);
+    }
+    .level-card.higher {
+      border-left: 4px solid var(--pt-red-light);
+    }
+    .level-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .level-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .badge-compulsory {
+      background: rgba(13, 138, 77, 0.25);
+      color: #69f0ae;
+      border: 1px solid rgba(105, 240, 174, 0.4);
+    }
+    .badge-optional {
+      background: rgba(255, 196, 0, 0.16);
+      color: var(--pt-gold-light);
+      border: 1px solid rgba(255, 196, 0, 0.4);
+    }
+    .badge-higher {
+      background: rgba(240, 61, 47, 0.2);
+      color: #ff9e96;
+      border: 1px solid rgba(240, 61, 47, 0.4);
+    }
+    .level-age {
+      font-size: 0.8rem;
+      color: var(--pt-gold);
+      font-weight: 700;
+    }
+    .level-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      color: #fff;
+    }
+    .level-pt-name {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    .level-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .level-meta {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* Sekme Butonları */
+    .edu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .edu-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .edu-tab-btn:hover {
+      border-color: var(--pt-gold);
+      color: var(--pt-gold);
+    }
+    .edu-tab-btn.active {
+      background: linear-gradient(135deg, var(--pt-green), var(--pt-green-dark));
+      border-color: var(--pt-gold);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(4, 106, 56, 0.45);
+    }
+    .edu-tab-btn[data-tab="uni-tab"].active {
+      background: linear-gradient(135deg, var(--pt-red), var(--pt-red-dark));
+      box-shadow: 0 6px 20px rgba(218, 41, 28, 0.45);
+    }
+    .edu-panel {
+      display: none;
+    }
+    .edu-panel.active {
+      display: block;
+    }
+
+    /* Tablo */
+    .edu-table-wrap {
+      overflow-x: auto;
+    }
+    .edu-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    .edu-table th, .edu-table td {
+      padding: 0.95rem 1.05rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 196, 0, 0.14);
+      font-size: 0.92rem;
+    }
+    .edu-table th {
+      background: rgba(4, 106, 56, 0.25);
+      color: var(--pt-gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+    .edu-table tbody tr:hover {
+      background: rgba(255, 196, 0, 0.05);
+    }
+    .num-cell {
+      font-weight: 700;
+      color: var(--pt-gold-light);
+    }
+
+    /* Bar Grafikleri */
+    .edu-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 104px;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.95rem;
+    }
+    .bar-label {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold));
+    }
+    .bar-fill.private-bar {
+      background: linear-gradient(90deg, var(--pt-red), #ff8a80);
+    }
+    .bar-fill.gold-bar {
+      background: linear-gradient(90deg, var(--pt-gold-dark), var(--pt-gold-light));
+    }
+    .bar-value {
+      font-size: 0.86rem;
+      color: var(--pt-gold-light);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Üniversite Kartları */
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .uni-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      transition: var(--transition);
+    }
+    .uni-card:hover {
+      border-color: var(--pt-gold);
+      transform: translateY(-4px);
+    }
+    .uni-year {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--pt-gold);
+      background: rgba(255, 196, 0, 0.12);
+      border: 1px solid rgba(255, 196, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+    .uni-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    .uni-city {
+      font-size: 0.82rem;
+      color: #69f0ae;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+    .uni-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* İkili Alt Kutu (Karşılaştırma + Yaş Hesaplayıcı) */
+    .dual-edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .edu-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .edu-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.38rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .calc-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .calc-input-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .calc-input {
+      background: rgba(7, 14, 10, 0.85);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .calc-input:focus {
+      outline: none;
+      border-color: var(--pt-gold);
+    }
+    .calc-result {
+      background: rgba(4, 106, 56, 0.16);
+      border: 1px solid rgba(4, 106, 56, 0.5);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Öğrenci Kültürü Kartı */
+    .tradition-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      margin-bottom: 3rem;
+    }
+    .tradition-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 240px;
+    }
+    .tradition-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .edu-grid-2, .dual-edu-grid, .tradition-card {
+        grid-template-columns: 1fr;
+      }
+      .edu-hero-title {
+        font-size: 2rem;
+      }
+      .bar-row {
+        grid-template-columns: 120px 1fr 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ (HEADER & NAVBAR) -->
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area" title="Portekiz Ana Sayfa">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text">PORTUGAL</span>
+      </a>
+
+      <!-- 10 Bölümlük Menü -->
+      <nav class="nav-menu-wrapper">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a href="cografya.html">Coğrafya</a></li>
+          <li class="nav-item"><a href="tarih.html">Tarih</a></li>
+          <li class="nav-item"><a href="kultur.html">Kültür</a></li>
+          <li class="nav-item"><a href="turizm.html">Turizm</a></li>
+          <li class="nav-item"><a href="mutfak.html">Mutfak</a></li>
+          <li class="nav-item"><a href="ekonomi.html">Ekonomi</a></li>
+          <li class="nav-item active"><a href="egitim.html">Eğitim</a></li>
+          <li class="nav-item"><a href="bolum-8.html">Bölüm 8</a></li>
+          <li class="nav-item"><a href="bolum-9.html">Bölüm 9</a></li>
+          <li class="nav-item"><a href="bolum-10.html">Bölüm 10</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="container" style="padding-top: 2rem;">
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="edu-hero">
+      <div class="edu-hero-content">
+        <span class="week-badge">🎓 BÖLÜM 7 • AVRUPA'NIN KÖKLÜ EĞİTİM GELENEĞİ</span>
+        <h1 class="edu-hero-title">Portekiz Eğitim Sistemi</h1>
+        <p class="edu-hero-desc">
+          1290 yılında kurulan Coimbra Üniversitesi ile dünyanın en eski akademik geleneklerinden birine sahip olan Portekiz; 12 yıllık zorunlu eğitimi, güçlü devlet okulu ağı ve Bologna Süreci'ne tam uyumlu üniversite-politeknik sistemiyle öne çıkar.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="#egitim-sistemi" class="btn btn-primary" style="background: var(--pt-gold); color: #000; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none;">📚 Eğitim Sistemi Nasıl?</a>
+          <a href="#okul-uni-sayilari" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none;">🏫 Okul &amp; Üni Sayıları</a>
+          <a href="#zorunlu-egitim" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none;">🧮 Zorunlu Eğitim Hesaplayıcı</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMEL İSTATİSTİKLER (KPI KARTLARI) -->
+    <section id="ozet-veriler">
+      <div style="text-align: center; margin-bottom: 2.2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">DGEEC, DGES, PORDATA &amp; Eurydice Verileri</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Rakamlarla Portekiz'de Eğitim</h2>
+        <p style="color: var(--text-muted); max-width: 740px; margin: 0.6rem auto 0;">
+          Zorunlu eğitim süresinden toplam okul ve üniversite sayılarına kadar Portekiz eğitim ağının temel göstergeleri:
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">⏱️</div>
+          <div class="kpi-number">12 Yıl</div>
+          <div class="kpi-title">Zorunlu Eğitim Süresi</div>
+          <div class="kpi-desc">6–18 yaş arası (1–12. sınıflar). 2009 tarihli 85/2009 sayılı yasa ile lise zorunlu hale getirilmiştir.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🏫</div>
+          <div class="kpi-number">~8.100</div>
+          <div class="kpi-title">Toplam Okul Sayısı</div>
+          <div class="kpi-desc">Anaokulu, temel ve lise düzeyinde ~5.400–5.500 devlet ve ~2.600–2.700 özel eğitim kurumu (DGEEC/PORDATA).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🎓</div>
+          <div class="kpi-number">94 – 97</div>
+          <div class="kpi-title">Yükseköğretim Kurumu</div>
+          <div class="kpi-desc">35 üniversite (15 devlet, 20 özel) ve 59 politeknik (18 devlet, 41 özel); askeri/polis akademileri hariç (DGES).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">👨‍🎓</div>
+          <div class="kpi-number">400–450 Bin</div>
+          <div class="kpi-title">Üniversite Öğrencisi</div>
+          <div class="kpi-desc">Yükseköğretim öğrencilerinin yaklaşık %80'i devlet üniversite ve politekniklerinde eğitim görür.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">📖</div>
+          <div class="kpi-number">%96 – 97</div>
+          <div class="kpi-title">Genel Okuryazarlık Oranı</div>
+          <div class="kpi-desc">15–24 yaş arası genç nüfusta okuryazarlık oranı yaklaşık %99 seviyesindedir.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🏛️</div>
+          <div class="kpi-number">1290</div>
+          <div class="kpi-title">En Eski Üniversite</div>
+          <div class="kpi-desc">Kral D. Dinis tarafından kurulan Coimbra Üniversitesi, Avrupa'nın en eski üniversitelerindendir.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: EĞİTİM SİSTEMİ NASIL? -->
+    <section id="egitim-sistemi" class="data-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+        <div>
+          <span style="color: var(--pt-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Kademe Kademe Yapı</span>
+          <h2 style="font-family: 'Cinzel', serif; font-size: 1.9rem; color: #fff; margin-top: 0.3rem;">Portekiz Eğitim Sistemi Nasıl İşler?</h2>
+        </div>
+        <span style="font-size: 0.84rem; color: var(--pt-gold); background: rgba(255,196,0,0.1); padding: 5px 12px; border-radius: 6px;">Kaynak: Eurydice &amp; 85/2009 Sayılı Yasa</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; max-width: 900px;">
+        Portekiz eğitim sistemi, <strong>Eğitim, Bilim ve İnovasyon Bakanlığı</strong> tarafından yönetilir ve <strong>4 ana aşamadan</strong> oluşur: isteğe bağlı okul öncesi, 3 döngüye ayrılmış 9 yıllık temel eğitim (<em>Ensino Básico</em>), 3 yıllık lise (<em>Ensino Secundário</em>) ve ikili yapıdaki yükseköğretim (<em>Ensino Superior</em>). Devlet okullarında zorunlu eğitim <strong>ücretsizdir</strong>.
+      </p>
+
+      <div class="levels-grid">
+        <div class="level-card optional">
+          <div class="level-top">
+            <span class="level-badge badge-optional">İsteğe Bağlı</span>
+            <span class="level-age">3 – 6 Yaş</span>
+          </div>
+          <h3>Okul Öncesi Eğitim</h3>
+          <div class="level-pt-name">Educação Pré-Escolar</div>
+          <p>
+            Zorunlu olmamakla birlikte ülke genelinde yaygın ve erişilebilirdir. Çocukların sosyal gelişimini, dil becerilerini ve temel eğitime uyumunu destekler. Özel anaokulları bu kademede büyük paya sahiptir.
+          </p>
+          <div class="level-meta">
+            <span>Seviye: ISCED 0</span>
+            <span>Süre: 3 Yıl</span>
+          </div>
+        </div>
+
+        <div class="level-card compulsory">
+          <div class="level-top">
+            <span class="level-badge badge-compulsory">Zorunlu</span>
+            <span class="level-age">6 – 10 Yaş</span>
+          </div>
+          <h3>Temel Eğitim • 1. Döngü</h3>
+          <div class="level-pt-name">1.º Ciclo do Ensino Básico (1–4. Sınıf)</div>
+          <p>
+            İlkokula karşılık gelir. Derslerin büyük bölümü tek bir sınıf öğretmeni tarafından yürütülür. Okuma-yazma, matematik, doğa-toplum ve yabancı dile ilk adımlar atılır.
+          </p>
+          <div class="level-meta">
+            <span>Seviye: ISCED 1</span>
+            <span>Süre: 4 Yıl</span>
+          </div>
+        </div>
+
+        <div class="level-card compulsory">
+          <div class="level-top">
+            <span class="level-badge badge-compulsory">Zorunlu</span>
+            <span class="level-age">10 – 12 Yaş</span>
+          </div>
+          <h3>Temel Eğitim • 2. Döngü</h3>
+          <div class="level-pt-name">2.º Ciclo do Ensino Básico (5–6. Sınıf)</div>
+          <p>
+            Ortaokulun ilk basamağıdır. Öğrenciler tek öğretmen yerine farklı derslerde branş öğretmenleriyle eğitim almaya başlar; ders çeşitliliği ve bağımsız çalışma artar.
+          </p>
+          <div class="level-meta">
+            <span>Seviye: ISCED 1 / 2</span>
+            <span>Süre: 2 Yıl</span>
+          </div>
+        </div>
+
+        <div class="level-card compulsory">
+          <div class="level-top">
+            <span class="level-badge badge-compulsory">Zorunlu</span>
+            <span class="level-age">12 – 15 Yaş</span>
+          </div>
+          <h3>Temel Eğitim • 3. Döngü</h3>
+          <div class="level-pt-name">3.º Ciclo do Ensino Básico (7–9. Sınıf)</div>
+          <p>
+            9 yıllık temel eğitimi tamamlayan aşamadır. İkinci yabancı dil, fen bilimleri ve sosyal bilimler derinleşir. Sonunda öğrenciler lisedeki akademik veya mesleki alanını seçer.
+          </p>
+          <div class="level-meta">
+            <span>Seviye: ISCED 2</span>
+            <span>Süre: 3 Yıl</span>
+          </div>
+        </div>
+
+        <div class="level-card compulsory">
+          <div class="level-top">
+            <span class="level-badge badge-compulsory">Zorunlu</span>
+            <span class="level-age">15 – 18 Yaş</span>
+          </div>
+          <h3>Lise (Ortaöğretim)</h3>
+          <div class="level-pt-name">Ensino Secundário (10–12. Sınıf)</div>
+          <p>
+            Öğrenciler ilgi ve hedeflerine göre 4 ana yoldan birini seçer: <strong>Bilim-Beşeri</strong> (üniversite odaklı), <strong>Mesleki</strong> (<em>Cursos Profissionais</em>), <strong>Sanat</strong> veya <strong>Çıraklık/Özel Eğitim</strong> programları.
+          </p>
+          <div class="level-meta">
+            <span>Seviye: ISCED 3</span>
+            <span>Süre: 3 Yıl</span>
+          </div>
+        </div>
+
+        <div class="level-card higher">
+          <div class="level-top">
+            <span class="level-badge badge-higher">Yükseköğretim</span>
+            <span class="level-age">18+ Yaş</span>
+          </div>
+          <h3>Üniversite &amp; Politeknik</h3>
+          <div class="level-pt-name">Ensino Superior (Bologna Sistemi)</div>
+          <p>
+            İkili yapıdadır: <strong>Üniversiteler</strong> bilimsel ve akademik araştırmaya; <strong>Politeknikler</strong> uygulamalı, teknik ve mesleki eğitime odaklanır. Lisans 3 yıl, Yüksek Lisans 1.5–2 yıl, Doktora 3–4 yıldır.
+          </p>
+          <div class="level-meta">
+            <span>Not Sistemi: 0–20 (Geçme: 10)</span>
+            <span>Akreditasyon: A3ES</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hızlı Özet Bant -->
+      <div style="margin-top: 1.8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <div style="background: rgba(4, 106, 56, 0.14); border-left: 3px solid var(--pt-green-light); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; font-size: 0.87rem;">
+          <strong>🏫 Okul Kümelenmesi:</strong> Devlet okulları idari verimlilik için yaklaşık <strong>665 <em>agrupamento de escolas</em></strong> (okul kümesi) altında örgütlenmiştir.
+        </div>
+        <div style="background: rgba(255, 196, 0, 0.12); border-left: 3px solid var(--pt-gold); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; font-size: 0.87rem;">
+          <strong>📝 Not Değerlendirme:</strong> Lise ve üniversitelerde <strong>0–20 puan</strong> sistemi kullanılır; <strong>10 ve üzeri</strong> başarılı sayılır.
+        </div>
+        <div style="background: rgba(218, 41, 28, 0.14); border-left: 3px solid var(--pt-red-light); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; font-size: 0.87rem;">
+          <strong>💶 Harç Ücretleri:</strong> Devlet üniversitelerinde yerli/AB öğrencileri için yıllık lisans harcı ortalama <strong>697 € – 1.000+ €</strong> arasındadır (AB dışı uluslararası öğrencilerde genellikle <strong>~7.000 €+</strong>).
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: OKUL VE ÜNİVERSİTE SAYILARI (SEKMELİ) -->
+    <section id="okul-uni-sayilari">
+      <div style="text-align: center; margin-bottom: 1.8rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Detaylı Kurumsal Dağılım</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Okul Sayısı &amp; Üniversite Sayısı</h2>
+        <p style="color: var(--text-muted); max-width: 740px; margin: 0.6rem auto 0;">
+          Aşağıdaki sekmelerden Portekiz'deki kamu ve özel okul ağını (DGEEC/PORDATA) ile üniversite ve politeknik dağılımını (DGES) ayrıntılı inceleyebilirsiniz:
+        </p>
+      </div>
+
+      <div class="edu-tabs">
+        <button class="edu-tab-btn active" data-tab="schools-tab">🏫 Okul Sayısı (~8.100 Kurum)</button>
+        <button class="edu-tab-btn" data-tab="uni-tab">🎓 Üniversite &amp; Politeknik (94–97 Kurum)</button>
+      </div>
+
+      <!-- TAB 1: OKUL SAYISI -->
+      <div id="schools-tab" class="edu-panel active">
+        <div class="edu-grid-2">
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: var(--pt-gold); margin-bottom: 1rem;">📊 Kamu vs. Özel Okul Dağılımı</h3>
+            <p style="font-size: 0.89rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+              Yükseköğretim öncesi eğitimde (anaokulu, temel eğitim ve lise) toplam yaklaşık <strong>8.100 eğitim kurumu</strong> bulunur. Eğitim yıllarına ve tekil/kümelenmiş sayıma göre bu sayı 7.500–8.100 bandında değişir.
+            </p>
+
+            <div class="bar-row">
+              <div class="bar-label">🏛️ Devlet (Kamu)</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 67%;"></div></div>
+              <div class="bar-value">~5.450 (%67)</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🏢 Özel &amp; Vakıf</div>
+              <div class="bar-track"><div class="bar-fill private-bar" style="width: 33%;"></div></div>
+              <div class="bar-value">~2.650 (%33)</div>
+            </div>
+
+            <div style="margin-top: 1.3rem; background: rgba(255, 196, 0, 0.1); border-left: 3px solid var(--pt-gold); padding: 0.85rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.86rem; color: var(--text-main);">
+              🗂️ <strong>İdari Yapı (~665 Okul Kümesi):</strong> Anakara Portekiz'deki devlet okulları, kaynak paylaşımını kolaylaştırmak için yaklaşık <strong>665 <em>agrupamento de escolas</em></strong> (okul kümesi) çatısı altında yönetilmektedir.
+            </div>
+
+            <p style="font-size: 0.82rem; color: var(--text-dim); margin-top: 1.2rem; line-height: 1.55;">
+              Not: Özel sektörün en yüksek paya sahip olduğu kademe <strong>anaokulları</strong> ve <strong>meslek okullarıdır</strong>. Temel ve lise eğitiminde devlet okulları açık ara liderdir.
+            </p>
+          </div>
+
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: #69f0ae; margin-bottom: 1rem;">📋 Okul Türüne Göre Yaklaşık Sayılar</h3>
+            <div class="edu-table-wrap">
+              <table class="edu-table">
+                <thead>
+                  <tr>
+                    <th>Okul Türü</th>
+                    <th>Kamu</th>
+                    <th>Özel</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Temel Okullar</strong> (<em>Escolas Básicas</em>)</td>
+                    <td class="num-cell">~3.800+</td>
+                    <td class="num-cell">~400+</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Liseler</strong> (<em>Escolas Secundárias</em>)</td>
+                    <td class="num-cell">~315</td>
+                    <td class="num-cell">~24</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Karma Temel + Lise</strong></td>
+                    <td class="num-cell">~230–235</td>
+                    <td class="num-cell">~135</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Meslek Okulları</strong> (<em>Profissionais</em>)</td>
+                    <td class="num-cell">~33</td>
+                    <td class="num-cell">~220+</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Anaokulları</strong> (<em>Jardins de Infância</em>)</td>
+                    <td class="num-cell">~1.000+</td>
+                    <td class="num-cell">~1.800+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 0.79rem; color: var(--text-dim); margin-top: 0.9rem;">
+              Kaynak: DGEEC (Direção-Geral de Estatísticas da Educação e Ciência) &amp; PORDATA yapısal okul sayımı verileri.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ÜNİVERSİTE & POLİTEKNİK SAYISI -->
+      <div id="uni-tab" class="edu-panel">
+        <div class="edu-grid-2">
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: #ff9e96; margin-bottom: 1rem;">🎓 İkili Sistem: Üniversite vs. Politeknik</h3>
+            <p style="font-size: 0.89rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+              DGES (<em>Direção-Geral de Ensino Superior</em>) verilerine göre Portekiz'de askeri/polis akademileri hariç yaklaşık <strong>94–97 ana yükseköğretim kurumu</strong> faaliyet göstermektedir (<strong>35 üniversite</strong> + <strong>59 politeknik</strong>).
+            </p>
+
+            <div class="bar-row">
+              <div class="bar-label">🏛️ Devlet Üni.</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 37%;"></div></div>
+              <div class="bar-value">15 kurum</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🔧 Devlet Politeknik</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 44%;"></div></div>
+              <div class="bar-value">18 kurum</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🏢 Özel Üni.</div>
+              <div class="bar-track"><div class="bar-fill private-bar" style="width: 49%;"></div></div>
+              <div class="bar-value">20 kurum</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">⚙️ Özel Politeknik</div>
+              <div class="bar-track"><div class="bar-fill private-bar" style="width: 100%;"></div></div>
+              <div class="bar-value">41 kurum</div>
+            </div>
+          </div>
+
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: var(--pt-gold); margin-bottom: 1rem;">📌 Özet Tablo &amp; Öğrenci Payı</h3>
+            <div class="edu-table-wrap">
+              <table class="edu-table">
+                <thead>
+                  <tr>
+                    <th>Kurum Türü</th>
+                    <th>Kamu</th>
+                    <th>Özel</th>
+                    <th>Toplam</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Üniversiteler</strong> (Akademik &amp; Araştırma)</td>
+                    <td class="num-cell">15</td>
+                    <td class="num-cell">20</td>
+                    <td class="num-cell">35</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Politeknikler</strong> (Uygulamalı &amp; Teknik)</td>
+                    <td class="num-cell">18</td>
+                    <td class="num-cell">41</td>
+                    <td class="num-cell">59</td>
+                  </tr>
+                  <tr style="background: rgba(255,196,0,0.06);">
+                    <td><strong>Genel Toplam</strong></td>
+                    <td class="num-cell">33–34</td>
+                    <td class="num-cell">~61</td>
+                    <td class="num-cell">94–97</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top: 1.2rem; background: rgba(4, 106, 56, 0.14); border-left: 3px solid var(--pt-green-light); padding: 0.85rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.86rem; color: var(--text-main);">
+              <strong>Önemli Detay:</strong> Sayı olarak özel kurumlar daha fazla görünse de (çoğu Lizbon ve Porto çevresindedir), ülkedeki <strong>400–450 bin üniversite öğrencisinin yaklaşık %80'i</strong> devlet kurumlarında okumaktadır.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: ÖNE ÇIKAN ÜNİVERSİTELER -->
+    <section id="universiteler" style="margin-top: 3.5rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Akademik Merkezler</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Portekiz'in Önde Gelen Üniversiteleri</h2>
+      </div>
+
+      <div class="uni-grid">
+        <div class="uni-card">
+          <span class="uni-year">Kuruluş: 1290</span>
+          <h3>Coimbra Üniversitesi</h3>
+          <div class="uni-city">📍 Coimbra • Devlet Üniversitesi</div>
+          <p>Portekiz'in en eski ve dünyanın en köklü üniversitelerinden biridir. UNESCO Dünya Mirası listesindeki tarihi kampüsü ve Joanina Kütüphanesi ile ünlüdür; 25–31 binden fazla öğrencisi vardır.</p>
+        </div>
+
+        <div class="uni-card">
+          <span class="uni-year">En Büyük Üniversite</span>
+          <h3>Lizbon Üniversitesi</h3>
+          <div class="uni-city">📍 Lizbon • Devlet Üniversitesi</div>
+          <p>Ülkenin en büyük yükseköğretim kurumudur. Mühendislik (Instituto Superior Técnico), tıp, hukuk, fen ve sosyal bilimler alanlarında uluslararası düzeyde öne çıkar.</p>
+        </div>
+
+        <div class="uni-card">
+          <span class="uni-year">Araştırma Lideri</span>
+          <h3>Porto Üniversitesi</h3>
+          <div class="uni-city">📍 Porto • Devlet Üniversitesi</div>
+          <p>Kuzey Portekiz'in akademik lokomotifidir. Özellikle mühendislik, mimarlık, tıp ve yaşam bilimleri araştırmalarıyla Avrupa genelinde yüksek sıralamalardadır.</p>
+        </div>
+
+        <div class="uni-card">
+          <span class="uni-year">Modern &amp; Uluslararası</span>
+          <h3>NOVA Lizbon Üniversitesi</h3>
+          <div class="uni-city">📍 Lizbon • Devlet Üniversitesi</div>
+          <p>1973'te kurulan yenilikçi bir üniversitedir. İşletme ve ekonomi okulu (Nova SBE) ile İngilizce eğitim programları Avrupa'da geniş ilgi görür.</p>
+        </div>
+
+        <div class="uni-card">
+          <span class="uni-year">Öncü Özel Üniversite</span>
+          <h3>Portekiz Katolik Üniversitesi</h3>
+          <div class="uni-city">📍 Lizbon, Porto, Braga, Viseu • Özel</div>
+          <p>Portekiz'in en saygın özel üniversitesidir. Hukuk, işletme, iletişim ve teoloji alanlarında güçlü mezun ağı ve uluslararası akreditasyonlara sahiptir.</p>
+        </div>
+
+        <div class="uni-card">
+          <span class="uni-year">Teknoloji &amp; Tasarım</span>
+          <h3>Minho &amp; Aveiro Üniversiteleri</h3>
+          <div class="uni-city">📍 Braga/Guimarães &amp; Aveiro • Devlet</div>
+          <p>Bilişim, malzeme bilimi, endüstriyel tasarım ve sanat-teknoloji kesişiminde hızla büyüyen modern kampüs üniversiteleridir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COİMBRA ÖĞRENCİ KÜLTÜRÜ -->
+    <section class="tradition-card">
+      <img src="assets/images/capa-batina-coimbra.jpg" alt="Coimbra Üniversitesi geleneksel Capa e Batina öğrenci kıyafetleri ve müziği">
+      <div class="tradition-body">
+        <span style="color: var(--pt-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Üniversite Kültürü</span>
+        <h3 style="font-family: 'Cinzel', serif; font-size: 1.55rem; color: #fff;">Capa e Batina &amp; Coimbra Öğrenci Geleneği</h3>
+        <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.7;">
+          Portekiz'de üniversite hayatı sadece derslerden ibaret değildir. Özellikle Coimbra'da öğrenciler, geleneksel siyah cüppe ve pelerin takımı olan <strong>Capa e Batina</strong> giyer, akademik törenlere ve öğrencilerin söylediği <em>Fado de Coimbra</em> şarkılarına katılır. Mayıs ayındaki <strong>Queima das Fitas</strong> festivali, mezuniyet coşkusunu tüm şehre yayar.
+        </p>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: ZORUNLU EĞİTİM & İNTERAKTİF YAŞ HESAPLAYICI -->
+    <section id="zorunlu-egitim" class="dual-edu-grid">
+
+      <!-- KART 1: ZORUNLU EĞİTİM ÖZETİ & TÜRKİYE KARŞILAŞTIRMASI -->
+      <div class="edu-box">
+        <span style="color: var(--pt-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Hızlı Karşılaştırma</span>
+        <h3 style="margin-top: 0.4rem;">🇵🇹 Portekiz vs. 🇹🇷 Türkiye: Zorunlu Eğitim</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.2rem;">
+          Her iki ülkede de zorunlu eğitim <strong>12 yıldır</strong>; ancak kademe bölünmesi farklıdır:
+        </p>
+
+        <div style="background: rgba(4, 106, 56, 0.14); border-left: 3px solid var(--pt-green-light); padding: 0.9rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.9rem; font-size: 0.89rem; color: var(--text-main);">
+          <strong>🇵🇹 Portekiz (9 + 3 Sistemi — 12 Yıl):</strong><br>
+          <strong>6–18 yaş arası</strong> zorunludur. Temel eğitim 3 döngü halinde toplam <strong>9 yıl</strong> (4 + 2 + 3) sürer; ardından <strong>3 yıl</strong> lise (10–12. sınıf) gelir. Öğrenci liseyi bitirdiğinde veya 18 yaşına girdiği öğretim yılının sonunda zorunlu eğitim tamamlanır.
+        </div>
+
+        <div style="background: rgba(218, 41, 28, 0.14); border-left: 3px solid var(--pt-red-light); padding: 0.9rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.9rem; font-size: 0.89rem; color: var(--text-main);">
+          <strong>🇹🇷 Türkiye (4 + 4 + 4 Sistemi — 12 Yıl):</strong><br>
+          4 yıl ilkokul, 4 yıl ortaokul ve 4 yıl lise olmak üzere toplam <strong>12 yıl</strong> zorunlu eğitim uygulanır.
+        </div>
+
+        <div style="font-size: 0.86rem; color: var(--text-dim); line-height: 1.55;">
+          🎓 <strong>Önemli Fark:</strong> Portekiz'de lisans eğitimi Bologna Süreci kapsamında çoğunlukla <strong>3 yıl</strong> (Türkiye'de genellikle 4 yıl) sürer.
+        </div>
+      </div>
+
+      <!-- KART 2: İNTERAKTİF YAŞ -> EĞİTİM KADEMESİ BULUCU -->
+      <div class="edu-box" style="border-color: rgba(255, 196, 0, 0.4);">
+        <span style="color: var(--pt-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">İnteraktif Araç</span>
+        <h3 style="margin-top: 0.4rem;">🧮 Yaşınıza Göre Portekiz'de Hangi Kademe?</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.2rem;">
+          Bir öğrencinin yaşını girerek Portekiz'de <strong>zorunlu eğitim kapsamında olup olmadığını</strong>, hangi kademede ve kaçıncı sınıfta okuyacağını anında görün:
+        </p>
+
+        <div class="calc-input-group">
+          <label for="age-input">Öğrencinin Yaşı (3 – 30 arası)</label>
+          <input type="number" id="age-input" class="calc-input" value="15" min="3" max="30" step="1">
+        </div>
+
+        <div class="calc-result" id="age-result">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text" style="font-size: 1.1rem;">PORTUGAL</span>
+      </div>
+      <p class="footer-text">
+        © 2026 Portekiz Tanıtım Portalı. Bölüm 7: Eğitim Sistemi, Okul ve Üniversiteler.
+      </p>
+      <ul class="footer-quick-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="cografya.html">Coğrafya</a></li>
+        <li><a href="tarih.html">Tarih</a></li>
+        <li><a href="kultur.html">Kültür</a></li>
+        <li><a href="turizm.html">Turizm</a></li>
+        <li><a href="mutfak.html">Mutfak</a></li>
+        <li><a href="ekonomi.html">Ekonomi</a></li>
+        <li><a href="egitim.html">Eğitim</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Genel JS -->
+  <script src="js/main.js"></script>
+
+  <!-- Eğitim Sayfası Etkileşim Scripti -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Okul / Üniversite Sekme Geçişi
+      const tabBtns = document.querySelectorAll('.edu-tab-btn');
+      const panels = document.querySelectorAll('.edu-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const targetId = btn.dataset.tab;
+          panels.forEach(p => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      // 2. Yaş -> Eğitim Kademesi Hesaplayıcı
+      const ageInput = document.getElementById('age-input');
+      const ageResult = document.getElementById('age-result');
+
+      function updateAgeLookup() {
+        const age = Math.max(3, Math.min(30, parseInt(ageInput.value, 10) || 6));
+        let stage = '';
+        let grade = '';
+        let compulsoryText = '';
+        let isced = '';
+        let note = '';
+
+        if (age <= 5) {
+          stage = 'Educação Pré-Escolar (Okul Öncesi)';
+          grade = 'Anaokulu';
+          compulsoryText = '🟡 İsteğe Bağlı (Zorunlu değil)';
+          isced = 'ISCED 0';
+          note = '6 yaşında zorunlu temel eğitime (1.º Ciclo) geçilir.';
+        } else if (age <= 9) {
+          const g = age - 5;
+          stage = 'Ensino Básico • 1.º Ciclo (İlkokul)';
+          grade = `${g}. Sınıf (${g}.º ano)`;
+          compulsoryText = '🟢 Zorunlu Eğitim Kapsamında (6–18 yaş)';
+          isced = 'ISCED 1';
+          note = 'Çoğu ders tek sınıf öğretmeni tarafından işlenir.';
+        } else if (age <= 11) {
+          const g = age - 5;
+          stage = 'Ensino Básico • 2.º Ciclo';
+          grade = `${g}. Sınıf (${g}.º ano)`;
+          compulsoryText = '🟢 Zorunlu Eğitim Kapsamında (6–18 yaş)';
+          isced = 'ISCED 1 / 2';
+          note = 'Farklı derslerde branş öğretmenlerine geçilir.';
+        } else if (age <= 14) {
+          const g = age - 5;
+          stage = 'Ensino Básico • 3.º Ciclo';
+          grade = `${g}. Sınıf (${g}.º ano)`;
+          compulsoryText = '🟢 Zorunlu Eğitim Kapsamında (6–18 yaş)';
+          isced = 'ISCED 2';
+          note = '9. sınıf sonunda temel eğitim tamamlanır ve lise alanı seçilir.';
+        } else if (age <= 17) {
+          const g = age - 5;
+          stage = 'Ensino Secundário (Lise)';
+          grade = `${g}. Sınıf (${g}.º ano)`;
+          compulsoryText = '🟢 Zorunlu Eğitim Kapsamında (6–18 yaş)';
+          isced = 'ISCED 3';
+          note = 'Bilim-Beşeri, Mesleki, Sanat veya özel eğitim yollarından biri seçilir.';
+        } else {
+          stage = 'Ensino Superior (Yükseköğretim)';
+          grade = age <= 20 ? 'Lisans (Licenciatura — 3 yıl)' : age <= 22 ? 'Yüksek Lisans (Mestrado — 1.5–2 yıl)' : 'Doktora (Doutoramento) / Çalışma Hayatı';
+          compulsoryText = age === 18 ? '🟠 Zorunlu eğitimin son yılı (lise bitene veya 18 yaş yılı sonuna kadar)' : '⚪ Zorunlu Eğitim Tamamlandı';
+          isced = age <= 20 ? 'ISCED 6' : age <= 22 ? 'ISCED 7' : 'ISCED 8';
+          note = 'Üniversite veya politeknik enstitüleri seçilebilir; not sistemi 0–20 puanlıktır.';
+        }
+
+        ageResult.innerHTML = `
+          <div>📌 <strong>Durum:</strong> ${compulsoryText}</div>
+          <div>🏫 <strong>Kademe:</strong> <span style="color: #FFE082; font-weight: 800;">${stage}</span></div>
+          <div>📚 <strong>Tahmini Sınıf / Derece:</strong> <span style="color: #FFE082; font-weight: 800;">${grade}</span> (${isced})</div>
+          <div style="color: var(--text-muted); font-size: 0.85rem;">💡 ${note}</div>
+        `;
+      }
+
+      ageInput.addEventListener('input', updateAgeLookup);
+      updateAgeLookup();
+    });
+  </script>
+</body>
+</html>

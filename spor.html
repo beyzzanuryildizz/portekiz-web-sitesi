@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portekiz Spor Kültürü | Futbol, Dünya Şampiyonlukları ve Milli Sporcular (Bölüm 8)</title>
+
+  <!-- Favicon: Portekiz Bayrağı -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/flag-of-portugal.svg">
+
+  <!-- CSS Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ===================================================================
+       SPOR SAYFASI ÖZEL STİLLERİ
+       =================================================================== */
+    .sport-hero {
+      background: linear-gradient(135deg, rgba(4, 106, 56, 0.48) 0%, rgba(255, 196, 0, 0.18) 50%, rgba(218, 41, 28, 0.46) 100%),
+                  url('assets/images/sport-estadio-luz.jpg') center/cover no-repeat;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 4.5rem 2rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+    }
+    .sport-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 14, 10, 0.62) 0%, rgba(7, 14, 10, 0.90) 100%);
+      pointer-events: none;
+    }
+    .sport-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .week-badge {
+      display: inline-block;
+      background: rgba(255, 196, 0, 0.15);
+      border: 1px solid var(--pt-gold);
+      color: var(--pt-gold);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .sport-hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.85rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+    }
+    .sport-hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .hero-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .hero-btn-gold {
+      background: var(--pt-gold);
+      color: #070e0a;
+    }
+    .hero-btn-gold:hover {
+      background: var(--pt-gold-light);
+      transform: translateY(-2px);
+    }
+    .hero-btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-color);
+      color: #fff;
+    }
+    .hero-btn-ghost:hover {
+      border-color: var(--pt-gold);
+      color: var(--pt-gold);
+      transform: translateY(-2px);
+    }
+
+    /* Bölüm Başlıkları */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+    .section-kicker {
+      color: var(--pt-gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+      letter-spacing: 1.2px;
+    }
+    .section-heading h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.15rem;
+      color: #fff;
+      margin-top: 0.4rem;
+    }
+    .section-heading p {
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0.6rem auto 0;
+      font-size: 0.98rem;
+    }
+
+    /* KPI Kartları */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 3.5rem;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.3rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 12px 30px rgba(255, 196, 0, 0.16);
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold), var(--pt-red));
+    }
+    .kpi-icon {
+      font-size: 2.1rem;
+      margin-bottom: 0.45rem;
+    }
+    .kpi-number {
+      font-family: 'Cinzel', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--pt-gold);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Veri Panelleri */
+    .data-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    /* İkili Grid */
+    .sport-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Bar Grafikleri */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 175px 1fr 90px;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .bar-label {
+      font-size: 0.89rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 13px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold));
+    }
+    .bar-fill.red-bar {
+      background: linear-gradient(90deg, var(--pt-red), #ff8a80);
+    }
+    .bar-fill.gold-bar {
+      background: linear-gradient(90deg, var(--pt-gold-dark), var(--pt-gold-light));
+    }
+    .bar-value {
+      font-size: 0.84rem;
+      color: var(--pt-gold-light);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Spor Kartları (Fotoğraflı Branşlar) */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .branch-card {
+      background: rgba(7, 14, 10, 0.68);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .branch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .branch-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.4s ease;
+    }
+    .branch-card:hover img {
+      transform: scale(1.04);
+    }
+    .branch-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+    .branch-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: rgba(4, 106, 56, 0.28);
+      border: 1px solid rgba(105, 240, 174, 0.4);
+      color: #69f0ae;
+    }
+    .branch-tag.gold {
+      background: rgba(255, 196, 0, 0.16);
+      border-color: rgba(255, 196, 0, 0.45);
+      color: var(--pt-gold-light);
+    }
+    .branch-tag.red {
+      background: rgba(218, 41, 28, 0.22);
+      border-color: rgba(240, 61, 47, 0.45);
+      color: #ff9e96;
+    }
+    .branch-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .branch-body p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .branch-caption {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    /* Dünya Kupası Callout Kutusu */
+    .wc-callout {
+      background: linear-gradient(135deg, rgba(218, 41, 28, 0.18), rgba(4, 106, 56, 0.22));
+      border: 1px solid rgba(255, 196, 0, 0.45);
+      border-left: 6px solid var(--pt-gold);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .wc-callout h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--pt-gold);
+      margin-bottom: 0.55rem;
+    }
+    .wc-callout p {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    /* Tablolar */
+    .sport-table-wrap {
+      overflow-x: auto;
+      margin-top: 1.2rem;
+    }
+    .sport-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    .sport-table th, .sport-table td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 196, 0, 0.14);
+      font-size: 0.9rem;
+    }
+    .sport-table th {
+      background: rgba(4, 106, 56, 0.28);
+      color: var(--pt-gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.77rem;
+      letter-spacing: 0.5px;
+    }
+    .sport-table tbody tr:hover {
+      background: rgba(255, 196, 0, 0.05);
+    }
+    .result-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill-bronze {
+      background: rgba(205, 127, 50, 0.22);
+      border: 1px solid rgba(205, 127, 50, 0.55);
+      color: #f6c28b;
+    }
+    .pill-gold {
+      background: rgba(255, 196, 0, 0.2);
+      border: 1px solid rgba(255, 196, 0, 0.55);
+      color: #ffe082;
+    }
+    .pill-green {
+      background: rgba(13, 138, 77, 0.25);
+      border: 1px solid rgba(105, 240, 174, 0.45);
+      color: #69f0ae;
+    }
+    .pill-muted {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted);
+    }
+
+    /* Kupa Zaman Kartları */
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+      margin-top: 2rem;
+    }
+    .trophy-card {
+      background: rgba(7, 14, 10, 0.68);
+      border: 1px solid rgba(255, 196, 0, 0.3);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .trophy-card:hover {
+      border-color: var(--pt-gold);
+      transform: translateY(-4px);
+    }
+    .trophy-year {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--pt-gold);
+      margin-bottom: 0.25rem;
+    }
+    .trophy-card h4 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+    .trophy-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Filtre Sekmeleri */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-tab-btn:hover {
+      border-color: var(--pt-gold);
+      color: var(--pt-gold);
+    }
+    .filter-tab-btn.active {
+      background: linear-gradient(135deg, var(--pt-green), var(--pt-green-dark));
+      border-color: var(--pt-gold);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(4, 106, 56, 0.45);
+    }
+
+    /* Başarı Kartları */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+    .ach-card {
+      background: rgba(7, 14, 10, 0.7);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--pt-gold);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    .ach-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pt-gold);
+    }
+    .ach-card.team-cat { border-left-color: var(--pt-green-light); }
+    .ach-card.olympic-cat { border-left-color: var(--pt-gold); }
+    .ach-card.extreme-cat { border-left-color: var(--pt-red-light); }
+    .ach-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      color: #fff;
+    }
+    .ach-years {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pt-gold-light);
+    }
+    .ach-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Sporcu Portre Kartları */
+    .athlete-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .athlete-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .athlete-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 14px 32px rgba(255, 196, 0, 0.14);
+    }
+    .athlete-photo-wrap {
+      position: relative;
+      height: 295px;
+      overflow: hidden;
+      background: #0c1711;
+    }
+    .athlete-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      cursor: zoom-in;
+      transition: transform 0.45s ease;
+    }
+    .athlete-card:hover .athlete-photo-wrap img {
+      transform: scale(1.05);
+    }
+    .athlete-medal-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(7, 14, 10, 0.85);
+      border: 1px solid var(--pt-gold);
+      color: var(--pt-gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 50px;
+      backdrop-filter: blur(6px);
+    }
+    .athlete-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .athlete-role {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #69f0ae;
+    }
+    .athlete-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    .athlete-body p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .athlete-stats {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--pt-gold-light);
+      font-weight: 600;
+    }
+
+    /* Ek Efsane İsimler Bandı */
+    .legends-strip {
+      margin-top: 1.8rem;
+      background: rgba(4, 106, 56, 0.14);
+      border: 1px solid rgba(4, 106, 56, 0.45);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.6rem;
+      font-size: 0.91rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* İnteraktif Spor Quiz */
+    .quiz-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 196, 0, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 3.5rem;
+    }
+    .quiz-question-card {
+      background: rgba(7, 14, 10, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .quiz-q-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.9rem;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.7rem;
+    }
+    .quiz-opt-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 196, 0, 0.2);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--pt-gold);
+      background: rgba(255, 196, 0, 0.1);
+    }
+    .quiz-opt-btn.correct {
+      background: rgba(13, 138, 77, 0.35);
+      border-color: #69f0ae;
+      color: #e8fff3;
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background: rgba(218, 41, 28, 0.32);
+      border-color: #ff8a80;
+      color: #ffe8e6;
+    }
+    .quiz-feedback {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 1.1rem;
+    }
+    .quiz-score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 196, 0, 0.1);
+      border: 1px solid rgba(255, 196, 0, 0.35);
+    }
+
+    @media (max-width: 900px) {
+      .sport-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .sport-hero-title {
+        font-size: 2rem;
+      }
+      .bar-row {
+        grid-template-columns: 130px 1fr 78px;
+      }
+      .athlete-photo-wrap {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ (HEADER & NAVBAR) -->
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area" title="Portekiz Ana Sayfa">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text">PORTUGAL</span>
+      </a>
+
+      <!-- 8 Bölümlük Menü -->
+      <nav class="nav-menu-wrapper">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a href="cografya.html">Coğrafya</a></li>
+          <li class="nav-item"><a href="tarih.html">Tarih</a></li>
+          <li class="nav-item"><a href="kultur.html">Kültür</a></li>
+          <li class="nav-item"><a href="turizm.html">Turizm</a></li>
+          <li class="nav-item"><a href="mutfak.html">Mutfak</a></li>
+          <li class="nav-item"><a href="ekonomi.html">Ekonomi</a></li>
+          <li class="nav-item"><a href="egitim.html">Eğitim</a></li>
+          <li class="nav-item active"><a href="spor.html">Spor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="container" style="padding-top: 2rem;">
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="sport-hero">
+      <div class="sport-hero-content">
+        <span class="week-badge">🏆 BÖLÜM 8 • DÜNYA FUTBOLU, OLİMPİYAT VE DENİZ SPORLARI</span>
+        <h1 class="sport-hero-title">Portekiz Spor Kültürü ve Küresel Başarılar</h1>
+        <p class="sport-hero-desc">
+          Yaklaşık 10,5 milyonluk nüfusuna rağmen dünya futboluna <strong>Cristiano Ronaldo, Eusébio ve Luís Figo</strong> gibi efsaneler armağan eden Portekiz; <strong>tekerlekli paten hokeyi, futsal, plaj futbolu, atletizm, pist bisikleti ve Nazaré dev dalga sörfünde</strong> küresel bir spor devidir.
+        </p>
+        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+          <a href="#en-cok-yapilan-sporlar" class="hero-btn hero-btn-gold">⚽ En Çok Yapılan Sporlar</a>
+          <a href="#dunya-kupasi" class="hero-btn hero-btn-ghost">🏆 Dünya Kupası &amp; Kupalar</a>
+          <a href="#dunya-sampiyonluklari" class="hero-btn hero-btn-ghost">🌍 Dünya Şampiyonlukları</a>
+          <a href="#futbolcular" class="hero-btn hero-btn-ghost">⭐ Efsane Futbolcular</a>
+          <a href="#milli-sporcular" class="hero-btn hero-btn-ghost">🥇 Milli Sporcular</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMEL RAKAMLAR (KPI KARTLARI) -->
+    <section id="ozet-rakamlar">
+      <div class="section-heading">
+        <span class="section-kicker">FIFA • UEFA • IOC • IPDJ Özet Göstergeleri</span>
+        <h2>Rakamlarla Portekiz Spor Tarihi</h2>
+        <p>Futboldan Olimpiyat oyunlarına, futsaldan paten hokeyine Portekiz'in küresel başarı tablosu:</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">🌍</div>
+          <div class="kpi-number">9 Katılım</div>
+          <div class="kpi-title">FIFA Dünya Kupası</div>
+          <div class="kpi-desc">1966–2026 arasında 9 kez katıldı. En iyi derece: <strong>1966'da 3.'lük</strong> (henüz şampiyonluk yok).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🏆</div>
+          <div class="kpi-number">1 + 2</div>
+          <div class="kpi-title">Büyük UEFA Kupası</div>
+          <div class="kpi-desc"><strong>UEFA Euro 2016</strong> ve tarihte ilk kez 2 kez kazanılan <strong>Uluslar Ligi (2019, 2025)</strong>.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🛼</div>
+          <div class="kpi-number">16 Kez</div>
+          <div class="kpi-title">Paten Hokeyi Dünya Şamp.</div>
+          <div class="kpi-desc">Portekiz'in tarihte en çok dünya şampiyonluğu kazandığı takım branşı (<em>Hóquei em Patins</em>).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">👟</div>
+          <div class="kpi-number">1 Dünya</div>
+          <div class="kpi-title">FIFA Futsal Dünya Kupası</div>
+          <div class="kpi-desc"><strong>2021</strong> Dünya Şampiyonu, <strong>2018 &amp; 2022</strong> Avrupa Şampiyonu, <strong>2026</strong> Avrupa ikincisi.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🏖️</div>
+          <div class="kpi-number">2 Dünya</div>
+          <div class="kpi-title">FIFA Plaj Futbolu</div>
+          <div class="kpi-desc"><strong>2015</strong> (ev sahibi) ve <strong>2019</strong> FIFA Dünya Şampiyonu; 2025'te Dünya 3.’sü.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🥇</div>
+          <div class="kpi-number">32 Madalya</div>
+          <div class="kpi-title">Yaz Olimpiyatları</div>
+          <div class="kpi-desc"><strong>6 Altın, 11 Gümüş, 15 Bronz</strong> (Paris 2024 dahil). Kış Olimpiyatları'nda henüz madalya yok.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">✨</div>
+          <div class="kpi-number">5× Altın Top</div>
+          <div class="kpi-title">Cristiano Ronaldo</div>
+          <div class="kpi-desc">2008, 2013, 2014, 2016 ve 2017 Ballon d'Or; <strong>6 farklı Dünya Kupası'nda gol atan ilk oyuncu</strong>.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🌊</div>
+          <div class="kpi-number">Nazaré</div>
+          <div class="kpi-title">Dev Dalga Sörf Başkenti</div>
+          <div class="kpi-desc">Nazaré Kanyonu'nun ürettiği dev Atlantik dalgaları dünya sörf rekorlarına ev sahipliği yapar.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: EN FAZLA YAPILAN SPORLAR -->
+    <section id="en-cok-yapilan-sporlar" class="data-panel">
+      <div class="section-heading" style="margin-bottom: 1.8rem;">
+        <span class="section-kicker">IPDJ &amp; Ulusal Federasyonlar</span>
+        <h2>Portekiz'de En Fazla Yapılan Sporlar</h2>
+        <p>Lisanslı sporcu dağılımı ve halkın günlük spor alışkanlıklarına göre Portekiz'in en yaygın branşları:</p>
+      </div>
+
+      <div class="sport-grid-2">
+        <div>
+          <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.25rem; margin-bottom: 1.2rem;">📊 Lisanslı Sporcu Popülerliği (Göreli Sıralama)</h3>
+
+          <div class="bar-row">
+            <span class="bar-label">⚽ Futbol &amp; Futsal (FPF)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            <span class="bar-value">1. Sıra (~%30+)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🏊 Yüzme (FPN)</span>
+            <div class="bar-track"><div class="bar-fill gold-bar" style="width: 48%;"></div></div>
+            <span class="bar-value">2. Sıra (~%13)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🏀 Basketbol (FPB)</span>
+            <div class="bar-track"><div class="bar-fill red-bar" style="width: 30%;"></div></div>
+            <span class="bar-value">İlk 5</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🤾 Hentbol (FAP)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 27%;"></div></div>
+            <span class="bar-value">İlk 5</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🏐 Voleybol (FPV)</span>
+            <div class="bar-track"><div class="bar-fill gold-bar" style="width: 25%;"></div></div>
+            <span class="bar-value">İlk 6</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🛼 Paten Hokeyi (FPP)</span>
+            <div class="bar-track"><div class="bar-fill red-bar" style="width: 22%;"></div></div>
+            <span class="bar-value">Geleneksel</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🏃 Atletizm &amp; Koşu (FPA)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 20%;"></div></div>
+            <span class="bar-value">Olimpik Güç</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">🏄 Sörf, Kano, Judo &amp; Bisiklet</span>
+            <div class="bar-track"><div class="bar-fill gold-bar" style="width: 18%;"></div></div>
+            <span class="bar-value">Yükselen</span>
+          </div>
+        </div>
+
+        <div style="background: rgba(4, 106, 56, 0.14); border: 1px solid rgba(4, 106, 56, 0.45); border-radius: var(--radius-md); padding: 1.5rem;">
+          <h3 style="font-family: 'Cinzel', serif; color: var(--pt-gold); font-size: 1.18rem; margin-bottom: 0.75rem;">🇵🇹 Portekiz Spor Kültürünün 3 Temel Direği</h3>
+          <ul style="list-style: none; display: grid; gap: 0.85rem; color: var(--text-main); font-size: 0.91rem; line-height: 1.6;">
+            <li>⚽ <strong>Futbol &amp; "Üç Büyükler" (Os Três Grandes):</strong> Benfica, FC Porto ve Sporting CP, Portekiz'in hem futbol hem de salon sporları (futsal, basketbol, hentbol, paten hokeyi) altyapısını taşır.</li>
+            <li>🛼 <strong>Salon ve Tekerlekli Paten Kültürü:</strong> Futbolun yanında okullarda ve mahalle kulüplerinde futsal ile tekerlekli paten hokeyi büyük bir gençlik katılımına sahiptir.</li>
+            <li>🌊 <strong>Atlantik &amp; Doğa Sporları:</strong> Uzun okyanus kıyısı sayesinde sörf (Nazaré, Ericeira, Peniche), kano, yelken ve plaj futbolu günlük yaşamın vazgeçilmez parçasıdır.</li>
+          </ul>
+          <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 1rem;">
+            * Not: Oranlar IPDJ / federasyon istatistiklerine dayalı yaklaşık dağılımlardır; futbol ve futsal aynı çatı federasyon (FPF) altında sayılır.
+          </p>
+        </div>
+      </div>
+
+      <!-- Fotoğraflı Branş Kartları -->
+      <div class="branch-grid">
+        <div class="branch-card">
+          <img src="assets/images/sport-estadio-luz.jpg" class="culture-img" alt="Lizbon Estádio da Luz futbol stadyumu">
+          <div class="branch-body">
+            <span class="branch-tag">1 Numaralı Tutku</span>
+            <h3>Futbol (Futebol)</h3>
+            <p>Ülkedeki lisanslı sporcuların açık ara en büyük kısmını oluşturur. Liga Portugal, Avrupa'nın en üretken altyapı ve oyuncu yetiştirici liglerinden biridir.</p>
+            <div class="branch-caption">📍 Estádio da Luz, Lizbon (Benfica)</div>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <img src="assets/images/sport-futsal.jpg" class="culture-img" alt="Portekizli futsal efsanesi Ricardinho Benfica formasıyla maçta">
+          <div class="branch-body">
+            <span class="branch-tag gold">Dünya Şampiyonu</span>
+            <h3>Futsal</h3>
+            <p>Salon futbolunda Portekiz dünya devidir. Ricardinho'nun 6 kez "Dünyanın En İyi Futsalcısı" seçilmesi bu branşa devasa bir popülerlik kazandırmıştır.</p>
+            <div class="branch-caption">📸 Ricardinho (Benfica formasıyla)</div>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <img src="assets/images/sport-roller-hockey.jpg" class="culture-img" alt="Tekerlekli paten hokeyi müsabakası">
+          <div class="branch-body">
+            <span class="branch-tag red">16 Dünya Kupası</span>
+            <h3>Tekerlekli Paten Hokeyi</h3>
+            <p><em>Hóquei em Patins</em>, Portekiz'in tarihsel olarak en başarılı takım sporudur. Erkekler Milli Takımı tam <strong>16 kez Dünya Şampiyonu</strong> olmuştur.</p>
+            <div class="branch-caption">📸 Tekerlekli Paten Hokeyi (<em>Rink Hockey</em>)</div>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <img src="assets/images/sport-beach-soccer.jpg" class="culture-img" alt="Plaj futbolu karşılaşması">
+          <div class="branch-body">
+            <span class="branch-tag gold">2 Dünya Kupası</span>
+            <h3>Plaj Futbolu</h3>
+            <p><em>Futebol de Praia</em> branşında 2015 ve 2019 FIFA Dünya Kupası şampiyonu olan Portekiz, 2025 turnuvasında da bronz madalya almıştır.</p>
+            <div class="branch-caption">📸 Plaj Futbolu (<em>Futebol de Praia</em>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: DÜNYA KUPASI VE BÜYÜK FUTBOL KUPALARI -->
+    <section id="dunya-kupasi" class="data-panel">
+      <div class="section-heading" style="margin-bottom: 1.5rem;">
+        <span class="section-kicker">FIFA Dünya Kupası &amp; UEFA Turnuvaları</span>
+        <h2>Portekiz Dünya Kupası'na Katıldı mı? Ne Zaman Kazandı?</h2>
+        <p>Portekiz'in Dünya Kupası geçmişi ve kazandığı resmi büyük uluslararası kupalar:</p>
+      </div>
+
+      <div class="wc-callout">
+        <h3>❓ Net Yanıt: Portekiz Dünya Kupası'nı Kazandı mı?</h3>
+        <p>
+          <strong>Hayır, Portekiz henüz A Milli takım düzeyinde FIFA Dünya Kupası'nı kazanamamıştır.</strong> Ancak bugüne kadar <strong>9 kez Dünya Kupası finallerine katılmıştır</strong> (1966, 1986, 2002, 2006, 2010, 2014, 2018, 2022 ve 2026). En iyi derecesi, ilk kez katıldığı <strong>1966 İngiltere Dünya Kupası'ndaki 3.'lük</strong> (Eusébio 9 golle Gol Kralı) ve <strong>2006 Almanya'daki 4.'lük</strong>tür. Buna karşılık <strong>UEFA Euro 2016</strong> ve <strong>UEFA Uluslar Ligi'ni (2019 ve 2025)</strong> kazanarak Avrupa futbolunun zirvesine çıkmıştır!
+        </p>
+      </div>
+
+      <!-- Tüm 9 Dünya Kupası Tablosu -->
+      <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.25rem; margin-bottom: 0.4rem;">📋 Portekiz'in 9 FIFA Dünya Kupası Katılımı</h3>
+      <div class="sport-table-wrap">
+        <table class="sport-table">
+          <thead>
+            <tr>
+              <th>Yıl</th>
+              <th>Ev Sahibi</th>
+              <th>Derece</th>
+              <th>Öne Çıkan Detay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1966</strong></td>
+              <td>İngiltere</td>
+              <td><span class="result-pill pill-bronze">🥉 3.lük (En İyi)</span></td>
+              <td>İlk katılım. Eusébio 9 golle Gol Kralı oldu; 3.’lük maçında SSCB'yi 2–1 yendiler.</td>
+            </tr>
+            <tr>
+              <td><strong>1986</strong></td>
+              <td>Meksika</td>
+              <td><span class="result-pill pill-muted">Grup Aşaması</span></td>
+              <td>20 yıllık aranın ardından geri dönüş; İngiltere'yi 1–0 yenmelerine rağmen gruptan çıkamadılar.</td>
+            </tr>
+            <tr>
+              <td><strong>2002</strong></td>
+              <td>Güney Kore / Japonya</td>
+              <td><span class="result-pill pill-muted">Grup Aşaması</span></td>
+              <td>Luís Figo'lu "Altın Jenerasyon" ile katılım; grupta elendiler.</td>
+            </tr>
+            <tr>
+              <td><strong>2006</strong></td>
+              <td>Almanya</td>
+              <td><span class="result-pill pill-green">4.lük (Yarı Final)</span></td>
+              <td>Genç Cristiano Ronaldo ve Scolari yönetiminde yarı final; Almanya'ya karşı 3.’lük maçı.</td>
+            </tr>
+            <tr>
+              <td><strong>2010</strong></td>
+              <td>Güney Afrika</td>
+              <td><span class="result-pill pill-muted">Son 16</span></td>
+              <td>Gruptan çıkıp son 16 turunda şampiyon İspanya'ya 1–0 elendiler.</td>
+            </tr>
+            <tr>
+              <td><strong>2014</strong></td>
+              <td>Brezilya</td>
+              <td><span class="result-pill pill-muted">Grup Aşaması</span></td>
+              <td>Gana galibiyetine rağmen averajla gruptan çıkamadılar.</td>
+            </tr>
+            <tr>
+              <td><strong>2018</strong></td>
+              <td>Rusya</td>
+              <td><span class="result-pill pill-muted">Son 16</span></td>
+              <td>Ronaldo'nun İspanya'ya hat-trick'i (3–3); son 16'da Uruguay'a eleniş.</td>
+            </tr>
+            <tr>
+              <td><strong>2022</strong></td>
+              <td>Katar</td>
+              <td><span class="result-pill pill-green">Çeyrek Final</span></td>
+              <td>İsviçre'yi 6–1 geçtiler; çeyrek finalde Fas'a 1–0 elendiler.</td>
+            </tr>
+            <tr>
+              <td><strong>2026</strong></td>
+              <td>ABD / Kanada / Meksika</td>
+              <td><span class="result-pill pill-muted">Son 16 Turu</span></td>
+              <td>Ronaldo <strong>6 farklı Dünya Kupası'nda gol atan ilk oyuncu</strong> olarak tarihe geçti. Son 32'de Hırvatistan'ı 2–1 geçtiler.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Kazandığı Resmi Futbol Kupaları -->
+      <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.25rem; margin-top: 2.2rem;">🏆 Portekiz'in Kazandığı Büyük Futbol Kupaları</h3>
+      <div class="trophy-grid">
+        <div class="trophy-card">
+          <div style="font-size: 2rem;">🇪🇺</div>
+          <div class="trophy-year">2016</div>
+          <h4>UEFA Avrupa Şampiyonası</h4>
+          <p>Paris'teki finalde ev sahibi Fransa'yı uzatmada (109. dk) <strong>Éder'in</strong> golüyle <strong>1–0</strong> yenerek tarihinin ilk büyük kupasını kazandı.</p>
+        </div>
+
+        <div class="trophy-card">
+          <div style="font-size: 2rem;">🏅</div>
+          <div class="trophy-year">2019</div>
+          <h4>UEFA Uluslar Ligi</h4>
+          <p>Kendi evi Porto'da (Estádio do Dragão) oynanan ilk finalde Hollanda'yı <strong>1–0</strong> mağlup ederek turnuvanın ilk şampiyonu oldu.</p>
+        </div>
+
+        <div class="trophy-card">
+          <div style="font-size: 2rem;">👑</div>
+          <div class="trophy-year">2025</div>
+          <h4>UEFA Uluslar Ligi (2. Kez)</h4>
+          <p>Münih'teki finalde İspanya ile 2–2 berabere kalıp penaltılarda <strong>5–3</strong> kazanarak bu kupayı <strong>2 kez kazanan ilk ülke</strong> oldu.</p>
+        </div>
+
+        <div class="trophy-card">
+          <div style="font-size: 2rem;">🌟</div>
+          <div class="trophy-year">1989 &amp; 1991</div>
+          <h4>FIFA U-20 Dünya Kupası</h4>
+          <p>Luís Figo ve Rui Costa'nın da içinde olduğu <em>Altın Jenerasyon</em>, alt yaş kategorisinde 2 kez Dünya Şampiyonu oldu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: KAZANILAN DÜNYA ŞAMPİYONLUKLARI & KÜRESEL BAŞARILAR -->
+    <section id="dunya-sampiyonluklari" class="data-panel">
+      <div class="section-heading" style="margin-bottom: 1.5rem;">
+        <span class="section-kicker">Küresel Şampiyonluklar &amp; Rekorlar</span>
+        <h2>Kazanılan Dünya Şampiyonlukları ve Önemli Başarılar</h2>
+        <p>Kategorilere göre filtreleyerek Portekiz'in tüm spor dallarındaki küresel zaferlerini inceleyin:</p>
+      </div>
+
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-tab-btn active" data-ach-filter="all">Tümü</button>
+        <button class="filter-tab-btn" data-ach-filter="team">Takım Sporları</button>
+        <button class="filter-tab-btn" data-ach-filter="olympic">Olimpiyat &amp; Bireysel</button>
+        <button class="filter-tab-btn" data-ach-filter="extreme">Deniz &amp; Motor Sporları</button>
+      </div>
+
+      <div class="ach-grid">
+        <div class="ach-card team-cat" data-ach-cat="team">
+          <h3>🛼 Tekerlekli Paten Hokeyi Dünya Şamp.</h3>
+          <div class="ach-years">16 Kez Dünya Şampiyonu (1947–2019)</div>
+          <p>Dünya genelinde İspanya'nın ardından tarihte en fazla şampiyonluk kazanan 2. ülkedir. Ayrıca çok sayıda Avrupa Şampiyonluğu kazanmıştır.</p>
+        </div>
+
+        <div class="ach-card team-cat" data-ach-cat="team">
+          <h3>👟 FIFA Futsal Dünya Kupası &amp; Avrupa</h3>
+          <div class="ach-years">2021 Dünya • 2018 &amp; 2022 Avrupa Şamp.</div>
+          <p>2021'de Dünya Şampiyonu olan Portekiz, 2022 Futsal Finalissima kupasını da kazandı. UEFA Futsal Euro 2026'da ise final oynayarak 2. oldu.</p>
+        </div>
+
+        <div class="ach-card team-cat" data-ach-cat="team">
+          <h3>🏖️ FIFA Plaj Futbolu Dünya Kupası</h3>
+          <div class="ach-years">2015 &amp; 2019 Şampiyon • 2025 Bronz</div>
+          <p>2015'te ev sahibi olarak Espinho'da, 2019'da Paraguay'da dünya zirvesine çıktı. 2025 Seyşeller Dünya Kupası'nı ise 3. sırada tamamladı.</p>
+        </div>
+
+        <div class="ach-card team-cat" data-ach-cat="team">
+          <h3>⚽ Futbol: Euro, Uluslar Ligi &amp; U-20</h3>
+          <div class="ach-years">Euro 2016 • Uluslar Ligi 2019 &amp; 2025 • U-20 (1989, 1991)</div>
+          <p>A Milli Takım 3 büyük UEFA kupasına sahip. Kadınlar Genç Futsal takımı da 2018 Gençlik Olimpiyatları'nda altın madalya kazandı.</p>
+        </div>
+
+        <div class="ach-card olympic-cat" data-ach-cat="olympic">
+          <h3>🥇 Yaz Olimpiyatları Toplam Bilanço</h3>
+          <div class="ach-years">6 Altın • 11 Gümüş • 15 Bronz = 32 Madalya</div>
+          <p>Altınların 5'i atletizmden (1984, 1988, 1996, 2008, 2020), 1'i pist bisikletinden (Paris 2024 Madison) gelmiştir.</p>
+        </div>
+
+        <div class="ach-card olympic-cat" data-ach-cat="olympic">
+          <h3>🇫🇷 Paris 2024 Tarihi Rekoru</h3>
+          <div class="ach-years">1 Altın • 2 Gümüş • 1 Bronz (4 Madalya)</div>
+          <p>Tek bir Olimpiyat oyununda 4 madalya toplayarak tarihinin en başarılı oyunlarını geçirdi (Iúri Leitão, Rui Oliveira, Pedro Pichardo, Patrícia Sampaio).</p>
+        </div>
+
+        <div class="ach-card olympic-cat" data-ach-cat="olympic">
+          <h3>🛶 Kano, Judo &amp; Üç Adım Atlama</h3>
+          <div class="ach-years">Çok Sayıda Dünya ve Avrupa Madalyası</div>
+          <p>Fernando Pimenta (kano), Telma Monteiro (6× Avrupa Şamp. judocu), Nélson Évora (2007 Dünya Şamp.) ve Pedro Pichardo küresel podyumlardan inmemektedir.</p>
+        </div>
+
+        <div class="ach-card extreme-cat" data-ach-cat="extreme">
+          <h3>🌊 Nazaré Dev Dalga Sörf Rekorları</h3>
+          <div class="ach-years">Praia do Norte • Dünya Sörf Mirası</div>
+          <p>Okyanus altındaki derin Nazaré Kanyonu nedeniyle oluşan 24–30 metrelik dev dalgalar, Garrett McNamara gibi sörfçülerin dünya rekorlarına sahne oldu.</p>
+        </div>
+
+        <div class="ach-card extreme-cat" data-ach-cat="extreme">
+          <h3>🏍️ MotoGP &amp; NBA'de Tarihi İlkler</h3>
+          <div class="ach-years">Miguel Oliveira • Neemias Queta (2024 NBA)</div>
+          <p>Miguel Oliveira, MotoGP'de yarış kazanan ilk Portekizli pilot oldu. Neemias Queta ise 2024'te Boston Celtics ile NBA şampiyonluğu yaşayan ilk Portekizli oyuncudur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: EN ÖNEMLİ FUTBOLCULAR -->
+    <section id="futbolcular" style="margin-bottom: 3.5rem;">
+      <div class="section-heading">
+        <span class="section-kicker">Yeşil Sahaların Efsaneleri</span>
+        <h2>Portekiz'in En Önemli Futbolcuları</h2>
+        <p>Dünya futbol tarihine damga vurmuş Portekizli yıldızlar ve milli takım sembolleri:</p>
+      </div>
+
+      <div class="athlete-grid">
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-cristiano-ronaldo.jpg" class="culture-img" alt="Cristiano Ronaldo Portekiz milli formasıyla (2026 Dünya Kupası)">
+            <span class="athlete-medal-badge">5× Ballon d'Or</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Forvet • Kaptan</span>
+            <h3>Cristiano Ronaldo</h3>
+            <p>Portekiz tarihinin en fazla gol atan ve en çok milli maça çıkan oyuncusu. Euro 2016 ve iki Uluslar Ligi (2019, 2025) zaferinin lideridir.</p>
+            <div class="athlete-stats">🏆 6 Dünya Kupası'nda gol atan ilk futbolcu (2006–2026)</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-eusebio.jpg" class="culture-img" alt="Portekizli futbol efsanesi Eusébio Benfica formasıyla">
+            <span class="athlete-medal-badge">1965 Ballon d'Or</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Forvet • "Kara Panter"</span>
+            <h3>Eusébio</h3>
+            <p>Benfica ve Portekiz futbolunun efsanesi. 1966 Dünya Kupası'nda 9 gol atarak Gol Kralı oldu ve ülkesine tarihi dünya 3.’lüğünü getirdi.</p>
+            <div class="athlete-stats">🥉 1966 Dünya Kupası Gol Kralı (9 Gol)</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-luis-figo.jpg" class="culture-img" alt="Portekizli efsane futbolcu Luís Figo">
+            <span class="athlete-medal-badge">2000 Ballon d'Or</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Kanat • Altın Jenerasyon</span>
+            <h3>Luís Figo</h3>
+            <p>Barcelona ve Real Madrid formalarıyla Avrupa'nın zirvesine çıktı. 1991 U-20 Dünya Şampiyonluğu ve Euro 2004 finalinin lider isimlerindendi.</p>
+            <div class="athlete-stats">🏅 2001 FIFA Dünyada Yılın Futbolcusu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-pepe.jpg" class="culture-img" alt="Portekizli savunma oyuncusu Pepe">
+            <span class="athlete-medal-badge">Euro 2016 Final MVP</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Stoper • Savunma Lideri</span>
+            <h3>Pepe</h3>
+            <p>Euro 2016 finalindeki kusursuz performansıyla maçın oyuncusu seçildi. Uzun yıllar Real Madrid, FC Porto ve Portekiz savunmasının kilit ismi oldu.</p>
+            <div class="athlete-stats">🏆 Euro 2016 &amp; Uluslar Ligi 2019 Şampiyonu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-bruno-fernandes.jpg" class="culture-img" alt="Portekizli orta saha oyuncusu Bruno Fernandes">
+            <span class="athlete-medal-badge">Modern Yıldız</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Orta Saha • Oyun Kurucu</span>
+            <h3>Bruno Fernandes</h3>
+            <p>Manchester United kaptanı ve milli takımın en yaratıcı isimlerinden biri. Skor ve asist katkısıyla modern dönemin vazgeçilmez lideridir.</p>
+            <div class="athlete-stats">⚽ Uluslar Ligi 2019 &amp; 2025 Kadrosu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-bernardo-silva.jpg" class="culture-img" alt="Portekizli futbolcu Bernardo Silva">
+            <span class="athlete-medal-badge">2019 Uluslar Ligi MVP</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Orta Saha / Kanat</span>
+            <h3>Bernardo Silva</h3>
+            <p>2019 UEFA Uluslar Ligi finallerinin en iyi oyuncusu seçildi. Manchester City ile Premier Lig ve Şampiyonlar Ligi zaferleri kazandı.</p>
+            <div class="athlete-stats">🎯 Yüksek teknik kapasite &amp; oyun zekâsı</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legends-strip">
+        <strong>✨ Diğer Önemli Futbol İsimleri:</strong> <em>Rui Costa, Deco, Ricardo Carvalho, João Moutinho, Nani, Pauleta, Diogo Costa, Vitinha, Rafael Leão, João Félix, Gonçalo Ramos</em> ve dünya futbol tarihinin en ikonik teknik direktörlerinden <strong>José Mourinho</strong> (FC Porto ile 2004 Şampiyonlar Ligi dahil olmak üzere pek çok Avrupa kupası).
+      </div>
+    </section>
+
+    <!-- BÖLÜM 5: OLİMPİYAT ALTINLARI & MİLLİ SPORCULAR -->
+    <section id="milli-sporcular" style="margin-bottom: 3.5rem;">
+      <div class="section-heading">
+        <span class="section-kicker">6 Olimpiyat Altın Madalyalı Efsane &amp; Küresel İsimler</span>
+        <h2>Portekiz'in Milli Sporcuları</h2>
+        <p>Olimpiyat Oyunları, futsal, kano, judo, motor sporları ve basketbolda bayrağı zirveye taşıyan sporcular:</p>
+      </div>
+
+      <div class="athlete-grid">
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-carlos-lopes.jpg" class="culture-img" alt="Carlos Lopes Portekizli maraton efsanesi">
+            <span class="athlete-medal-badge">🥇 1984 Altın</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Atletizm • Maraton</span>
+            <h3>Carlos Lopes</h3>
+            <p>1984 Los Angeles Olimpiyatları'nda maratonu kazanarak Portekiz'e tarihinin <strong>ilk Olimpiyat altın madalyasını</strong> getirdi. 1976'da da 10.000 m gümüş madalyası vardı.</p>
+            <div class="athlete-stats">⏱️ 1985'te Maraton Dünya Rekoru kırdı</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-rosa-mota.jpg" class="culture-img" alt="Rosa Mota Portekizli maraton şampiyonu">
+            <span class="athlete-medal-badge">🥇 1988 Altın</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Atletizm • Maraton</span>
+            <h3>Rosa Mota</h3>
+            <p>1988 Seul Olimpiyatları'nda altın, 1984 Los Angeles'ta bronz madalya kazandı. Ayrıca Dünya ve Avrupa Maraton Şampiyonluğu unvanlarına sahip efsane isimdir.</p>
+            <div class="athlete-stats">🏅 İlk Portekizli kadın Olimpiyat şampiyonu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-fernanda-ribeiro.jpg" class="culture-img" alt="Fernanda Ribeiro Portekizli atlet">
+            <span class="athlete-medal-badge">🥇 1996 Altın</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Atletizm • 10.000 m</span>
+            <h3>Fernanda Ribeiro</h3>
+            <p>1996 Atlanta Olimpiyatları'nda 10.000 metre altın madalyası kazanarak Olimpiyat rekoruna imza attı; 2000 Sidney'de bronz madalya ekledi.</p>
+            <div class="athlete-stats">🌍 1995 Göteborg Dünya Şampiyonu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-nelson-evora.jpg" class="culture-img" alt="Nélson Évora üç adım atlama şampiyonu">
+            <span class="athlete-medal-badge">🥇 2008 Altın</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Atletizm • Üç Adım Atlama</span>
+            <h3>Nélson Évora</h3>
+            <p>2007 Osaka Dünya Şampiyonası'nın ardından 2008 Pekin Olimpiyatları'nda altın madalya kazanarak Portekiz'in atlama ekolünü zirveye taşıdı.</p>
+            <div class="athlete-stats">🥇 Dünya + Olimpiyat + Avrupa Altını</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-pedro-pichardo.jpg" class="culture-img" alt="Pedro Pichardo üç adım atlama sporcusu">
+            <span class="athlete-medal-badge">🥇 2020 Altın • 🥈 2024</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Atletizm • Üç Adım Atlama</span>
+            <h3>Pedro Pichardo</h3>
+            <p>Tokyo 2020'de Olimpiyat altını, Paris 2024'te ise gümüş madalya kazandı. Dünya ve Avrupa şampiyonalarında da altın madalyalara sahiptir.</p>
+            <div class="athlete-stats">📈 İki Olimpiyat üst üste podyum</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-iuri-leitao.jpg" class="culture-img" alt="Iúri Leitão Portekizli pist bisikletçisi">
+            <span class="athlete-medal-badge">🥇🥈 Paris 2024</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Pist Bisikleti • Madison &amp; Omnium</span>
+            <h3>Iúri Leitão</h3>
+            <p>Paris 2024'te Rui Oliveira ile Madison'da <strong>altın</strong>, Omnium'da <strong>gümüş</strong> kazanarak aynı Olimpiyat'ta iki madalya alan ilk Portekizli sporcu oldu.</p>
+            <div class="athlete-stats">🚴 Çoklu Dünya &amp; Avrupa Şampiyonu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-rui-oliveira.jpg" class="culture-img" alt="Rui Oliveira Portekizli bisikletçi">
+            <span class="athlete-medal-badge">🥇 2024 Altın</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Pist Bisikleti • Madison</span>
+            <h3>Rui Oliveira</h3>
+            <p>Paris 2024 Olimpiyatları'nda Iúri Leitão ile birlikte Madison yarışını kazanarak Portekiz'e atletizm dışındaki ilk Olimpiyat altın madalyasını getirdi.</p>
+            <div class="athlete-stats">🇵🇹 Tarihi 6. Olimpiyat Altın Madalyası</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-fernando-pimenta.jpg" class="culture-img" alt="Fernando Pimenta Portekizli kanocu">
+            <span class="athlete-medal-badge">🥈 2012 • 🥉 2020</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Kano (Sprint)</span>
+            <h3>Fernando Pimenta</h3>
+            <p>Londra 2012'de K-2 1000m gümüş, Tokyo 2020'de K-1 1000m bronz madalya kazandı. Kariyeri boyunca onlarca Dünya ve Avrupa şampiyonluğu elde etti.</p>
+            <div class="athlete-stats">🛶 Portekiz'in en çok madalyalı kanocusu</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-telma-monteiro.jpg" class="culture-img" alt="Telma Monteiro Portekizli judocu">
+            <span class="athlete-medal-badge">🥉 2016 Bronz</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Judo • -57 kg</span>
+            <h3>Telma Monteiro</h3>
+            <p>Rio 2016 Olimpiyat bronz madalyası ve 6 kez Avrupa Şampiyonluğu ile Avrupa judo tarihinin en başarılı ve istikrarlı sporcularından biridir.</p>
+            <div class="athlete-stats">🥋 Dünya &amp; Avrupa Judo Efsanesi</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-patricia-mamona.jpg" class="culture-img" alt="Patrícia Mamona üç adım atlama sporcusu">
+            <span class="athlete-medal-badge">🥈 2020 Gümüş</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Atletizm • Üç Adım Atlama</span>
+            <h3>Patrícia Mamona</h3>
+            <p>Tokyo 2020 Olimpiyatları'nda 15.01 m'lik ulusal rekor atlayışıyla gümüş madalya kazandı. Ayrıca Avrupa açık/salon şampiyonlukları bulunmaktadır.</p>
+            <div class="athlete-stats">🇵🇹 15m barajını aşan milli rekortmen</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-miguel-oliveira.jpg" class="culture-img" alt="Miguel Oliveira MotoGP pilotu">
+            <span class="athlete-medal-badge">MotoGP Öncüsü</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Motor Sporları • MotoGP</span>
+            <h3>Miguel Oliveira</h3>
+            <p>MotoGP'de yarış kazanan ilk Portekizli pilot olarak motor sporları tarihine geçti; kendi evi Portimão'da (Portekiz GP) tarihi bir galibiyet elde etti.</p>
+            <div class="athlete-stats">🏍️ İlk Portekizli MotoGP yarış galibi</div>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="athlete-photo-wrap">
+            <img src="assets/images/sport-neemias-queta.jpg" class="culture-img" alt="Neemias Queta Portekizli basketbolcu">
+            <span class="athlete-medal-badge">2024 NBA Şamp.</span>
+          </div>
+          <div class="athlete-body">
+            <span class="athlete-role">Basketbol • Pivot</span>
+            <h3>Neemias Queta</h3>
+            <p>NBA draftına seçilen, NBA'de forma giyen ve 2024'te <strong>Boston Celtics ile NBA Şampiyonluğu</strong> kazanan ilk Portekizli basketbolcudur.</p>
+            <div class="athlete-stats">🏀 Portekiz Basketbolunun Tarihi Öncüsü</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legends-strip">
+        <strong>🥉 Paris 2024'ten Ek Not:</strong> Judocu <strong>Patrícia Sampaio</strong> (kadınlar -78 kg) Paris 2024'te kazandığı bronz madalya ile Portekiz'in tarihi 4 madalyalık Olimpiyat rekorunu tamamlamıştır.
+      </div>
+    </section>
+
+    <!-- BÖLÜM 6: EFSANE STADYUMLAR & NAZARÉ -->
+    <section id="tesisler" class="data-panel">
+      <div class="section-heading" style="margin-bottom: 1.5rem;">
+        <span class="section-kicker">İkonik Spor Mekânları</span>
+        <h2>Efsane Stadyumlar ve Nazaré Dev Dalgaları</h2>
+        <p>Portekiz'in dünyaca ünlü stadyumları ve okyanus kıyısındaki eşsiz doğa sporları merkezi:</p>
+      </div>
+
+      <div class="branch-grid" style="margin-top: 0;">
+        <div class="branch-card">
+          <img src="assets/images/sport-estadio-luz.jpg" class="culture-img" alt="Estádio da Luz Lizbon">
+          <div class="branch-body">
+            <span class="branch-tag red">Lizbon • ~64.000+</span>
+            <h3>Estádio da Luz</h3>
+            <p>SL Benfica'nın mabedi olan stadyum; Euro 2004 Finali'ne ve 2014 ile 2020 UEFA Şampiyonlar Ligi finallerine ev sahipliği yaptı.</p>
+            <div class="branch-caption">🏟️ Portekiz'in en büyük futbol stadyumu</div>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <img src="assets/images/sport-estadio-dragao.jpg" class="culture-img" alt="Estádio do Dragão Porto">
+          <div class="branch-body">
+            <span class="branch-tag">Porto • ~50.000+</span>
+            <h3>Estádio do Dragão</h3>
+            <p>FC Porto'nun modern stadı; Portekiz'in <strong>2019 UEFA Uluslar Ligi</strong> şampiyonluğunu kazandığı ve 2021 Şampiyonlar Ligi finalinin oynandığı yerdir.</p>
+            <div class="branch-caption">🏟️ 2019 Uluslar Ligi Zaferinin Adresi</div>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <img src="assets/images/sport-nazare-surf.jpg" class="culture-img" alt="Nazaré Praia do Norte sahili ve Atlantik dalgaları">
+          <div class="branch-body">
+            <span class="branch-tag gold">Atlantik • Nazaré</span>
+            <h3>Praia do Norte (Nazaré)</h3>
+            <p>Sualtı kanyonunun yarattığı dev dalgalarla dünyanın en ünlü büyük dalga sörf merkezidir. Garrett McNamara gibi sörfçüler burada rekorlar kırmıştır.</p>
+            <div class="branch-caption">🌊 Praia do Norte, Nazaré Kıyısı</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 7: İNTERAKTİF SPOR BİLGİ YARIŞMASI -->
+    <section id="spor-quiz" class="quiz-box">
+      <div class="section-heading" style="margin-bottom: 1.5rem;">
+        <span class="section-kicker">İnteraktif Mini Test</span>
+        <h2>Portekiz Spor Bilgini Test Et!</h2>
+        <p>Doğru cevapları işaretleyerek Portekiz'in dünya spor tarihindeki rekorlarını ne kadar iyi bildiğini gör:</p>
+      </div>
+
+      <div id="quiz-container">
+        <div class="quiz-question-card" data-answer="b" data-info="Portekiz henüz FIFA Dünya Kupası'nı kazanamamıştır; en iyi derecesi 1966'daki 3.'lüktür.">
+          <div class="quiz-q-title">1. Portekiz A Milli Futbol Takımı'nın FIFA Dünya Kupası tarihindeki en iyi derecesi nedir?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-opt="a">A) Şampiyonluk (1966)</button>
+            <button class="quiz-opt-btn" data-opt="b">B) 3.lük (1966 İngiltere)</button>
+            <button class="quiz-opt-btn" data-opt="c">C) 2.lik (2006 Almanya)</button>
+            <button class="quiz-opt-btn" data-opt="d">D) Çeyrek Final (2018)</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card" data-answer="c" data-info="Portekiz, Tekerlekli Paten Hokeyi'nde (Hóquei em Patins) tam 16 kez Dünya Şampiyonu olmuştur.">
+          <div class="quiz-q-title">2. Portekiz'in tarihte en çok Dünya Şampiyonluğu (16 kez) kazandığı takım sporu hangisidir?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-opt="a">A) Futsal</button>
+            <button class="quiz-opt-btn" data-opt="b">B) Plaj Futbolu</button>
+            <button class="quiz-opt-btn" data-opt="c">C) Tekerlekli Paten Hokeyi</button>
+            <button class="quiz-opt-btn" data-opt="d">D) Hentbol</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card" data-answer="a" data-info="Carlos Lopes, 1984 Los Angeles Olimpiyatları'nda maratonu kazanarak ilk altını getirmiştir.">
+          <div class="quiz-q-title">3. Portekiz'e tarihinin ilk Olimpiyat altın madalyasını (1984 Maraton) kim kazandırmıştır?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-opt="a">A) Carlos Lopes</button>
+            <button class="quiz-opt-btn" data-opt="b">B) Rosa Mota</button>
+            <button class="quiz-opt-btn" data-opt="c">C) Nélson Évora</button>
+            <button class="quiz-opt-btn" data-opt="d">D) Fernanda Ribeiro</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card" data-answer="d" data-info="Portekiz 2019'un ardından 2025'te İspanya'yı penaltılarda yenerek Uluslar Ligi'ni 2 kez kazanan ilk ülke oldu.">
+          <div class="quiz-q-title">4. Portekiz'in 2 kez kazanarak tarihe geçtiği UEFA turnuvası hangisidir?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-opt="a">A) UEFA Avrupa Şampiyonası</button>
+            <button class="quiz-opt-btn" data-opt="b">B) FIFA Konfederasyonlar Kupası</button>
+            <button class="quiz-opt-btn" data-opt="c">C) UEFA Kadınlar Euro</button>
+            <button class="quiz-opt-btn" data-opt="d">D) UEFA Uluslar Ligi (2019 &amp; 2025)</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card" data-answer="b" data-info="Iúri Leitão ve Rui Oliveira, Paris 2024'te pist bisikleti Madison dalında altın madalya aldı.">
+          <div class="quiz-q-title">5. Paris 2024'te Portekiz'e atletizm dışındaki ilk Olimpiyat altın madalyasını hangi sporcular getirdi?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-opt="a">A) Fernando Pimenta &amp; Emanuel Silva</button>
+            <button class="quiz-opt-btn" data-opt="b">B) Iúri Leitão &amp; Rui Oliveira (Pist Bisikleti)</button>
+            <button class="quiz-opt-btn" data-opt="c">C) Telma Monteiro &amp; Patrícia Sampaio</button>
+            <button class="quiz-opt-btn" data-opt="d">D) Pedro Pichardo &amp; Patrícia Mamona</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </div>
+
+      <div class="quiz-score-bar">
+        <div id="quiz-score-text" style="font-weight: 700; color: #ffe082;">Skor: 0 / 5 (Cevaplanan: 0 / 5)</div>
+        <button id="quiz-reset-btn" class="hero-btn hero-btn-ghost" style="cursor: pointer; padding: 8px 18px; font-size: 0.86rem;">🔄 Testi Sıfırla</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text" style="font-size: 1.1rem;">PORTUGAL</span>
+      </div>
+      <p class="footer-text">
+        © 2026 Portekiz Tanıtım Portalı. Bölüm 8: Spor Kültürü, Dünya Şampiyonlukları ve Milli Sporcular.
+      </p>
+      <ul class="footer-quick-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="cografya.html">Coğrafya</a></li>
+        <li><a href="tarih.html">Tarih</a></li>
+        <li><a href="kultur.html">Kültür</a></li>
+        <li><a href="turizm.html">Turizm</a></li>
+        <li><a href="mutfak.html">Mutfak</a></li>
+        <li><a href="ekonomi.html">Ekonomi</a></li>
+        <li><a href="egitim.html">Eğitim</a></li>
+        <li><a href="spor.html">Spor</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Genel JS (Lightbox + playChime ses desteği) -->
+  <script src="js/main.js"></script>
+
+  <!-- Spor Sayfası Etkileşim Scripti -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dünya Şampiyonlukları Kategori Filtresi
+      const filterBtns = document.querySelectorAll('.filter-tab-btn');
+      const achCards = document.querySelectorAll('.ach-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.achFilter;
+          achCards.forEach(card => {
+            const match = cat === 'all' || card.dataset.achCat === cat;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // 2. İnteraktif Mini Quiz
+      let score = 0;
+      let answered = 0;
+      const cards = document.querySelectorAll('.quiz-question-card');
+      const scoreText = document.getElementById('quiz-score-text');
+      const resetBtn = document.getElementById('quiz-reset-btn');
+
+      function updateScore() {
+        scoreText.textContent = `Skor: ${score} / ${cards.length} (Cevaplanan: ${answered} / ${cards.length})`;
+      }
+
+      cards.forEach(card => {
+        const correctOpt = card.dataset.answer;
+        const info = card.dataset.info;
+        const feedback = card.querySelector('.quiz-feedback');
+        const opts = card.querySelectorAll('.quiz-opt-btn');
+
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (card.dataset.done === '1') return;
+            card.dataset.done = '1';
+            answered++;
+
+            const picked = btn.dataset.opt;
+            const isCorrect = picked === correctOpt;
+            if (isCorrect) {
+              score++;
+              btn.classList.add('correct');
+              feedback.innerHTML = `<span style="color: #69f0ae; font-weight: 700;">✅ Doğru!</span> ${info}`;
+            } else {
+              btn.classList.add('wrong');
+              opts.forEach(o => {
+                if (o.dataset.opt === correctOpt) o.classList.add('correct');
+              });
+              feedback.innerHTML = `<span style="color: #ff9e96; font-weight: 700;">❌ Yanlış.</span> ${info}`;
+            }
+
+            opts.forEach(o => { o.disabled = true; });
+            if (typeof playChime === 'function') playChime(isCorrect);
+            updateScore();
+          });
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        score = 0;
+        answered = 0;
+        cards.forEach(card => {
+          card.dataset.done = '0';
+          card.querySelector('.quiz-feedback').innerHTML = '';
+          card.querySelectorAll('.quiz-opt-btn').forEach(o => {
+            o.disabled = false;
+            o.classList.remove('correct', 'wrong');
+          });
+        });
+        updateScore();
+      });
+    });
+  </script>
+</body>
+</html>
